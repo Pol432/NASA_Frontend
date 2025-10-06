@@ -1,24 +1,18 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  Telescope,
-  Zap,
-  BarChart3,
-  Sparkles,
-  ArrowRight,
-  Globe,
-  Database,
-  TrendingUp,
+import { 
+  Telescope, Zap, BarChart3, Sparkles, ArrowRight, Globe, Database, TrendingUp,
+  LogIn
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function Landing() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
-  const navigate = useNavigate();
+  const nav = useNavigate();
 
   useEffect(() => {
     setIsVisible(true);
-
+    
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({
         x: (e.clientX / window.innerWidth - 0.5) * 20,
@@ -30,38 +24,35 @@ export default function Landing() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  const handleStart = () => {
-    navigate("/upload");
+  const handleGetStarted = () => {
+    nav("/login");
   };
 
   const features = [
     {
       icon: Database,
-      title: "Carga simple",
-      description:
-        "Sube un CSV de Kepler/TESS y obtén KPIs y visualizaciones al instante.",
-      color: "cyan",
+      title: "AI-Powered Analysis",
+      description: "Upload Kepler/TESS CSV files and get instant AI classification with confidence scores.",
+      color: "cyan"
     },
     {
       icon: BarChart3,
-      title: "Visualizaciones",
-      description:
-        "Distribuciones, dispersión período–radio y tabla navegable.",
-      color: "blue",
+      title: "Advanced Visualizations",
+      description: "Interactive charts, distributions, and scatter plots with expert feedback integration.",
+      color: "blue"
     },
     {
       icon: Sparkles,
-      title: "Enfoque UX",
-      description:
-        "Tema oscuro espacial, contraste alto y accesibilidad básica.",
-      color: "purple",
-    },
+      title: "Collaborative Research",
+      description: "Submit expert feedback, compare with AI predictions, and contribute to scientific consensus.",
+      color: "purple"
+    }
   ];
 
   const stats = [
-    { value: "1000+", label: "Exoplanetas analizados", icon: Globe },
-    { value: "95%", label: "Precisión del modelo", icon: TrendingUp },
-    { value: "<1s", label: "Tiempo de análisis", icon: Zap },
+    { value: "1000+", label: "Exoplanets analyzed", icon: Globe },
+    { value: "95%", label: "Model accuracy", icon: TrendingUp },
+    { value: "<1s", label: "Analysis time", icon: Zap }
   ];
 
   return (
@@ -77,40 +68,36 @@ export default function Landing() {
               top: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 3}s`,
               animationDuration: `${2 + Math.random() * 3}s`,
-              opacity: Math.random() * 0.5 + 0.2,
+              opacity: Math.random() * 0.5 + 0.2
             }}
           />
         ))}
       </div>
 
       {/* Gradient orbs */}
-      <div
+      <div 
         className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl transition-transform duration-1000"
         style={{
-          transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`,
+          transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`
         }}
       />
-      <div
+      <div 
         className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl transition-transform duration-1000"
         style={{
-          transform: `translate(${-mousePosition.x}px, ${-mousePosition.y}px)`,
+          transform: `translate(${-mousePosition.x}px, ${-mousePosition.y}px)`
         }}
       />
 
       <div className="relative max-w-6xl mx-auto px-6 py-12 md:py-20">
         {/* Hero Section */}
-        <div
-          className={`text-center space-y-8 mb-20 transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
+        <div className={`text-center space-y-8 mb-20 transition-all duration-1000 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           {/* Icon badge */}
           <div className="flex justify-center mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 backdrop-blur-sm">
               <Telescope className="w-4 h-4 text-cyan-400" />
-              <span className="text-cyan-300 text-sm font-medium">
-                Powered by AI
-              </span>
+              <span className="text-cyan-300 text-sm font-medium">NASA Space Apps Challenge</span>
             </div>
           </div>
 
@@ -121,32 +108,35 @@ export default function Landing() {
               </span>
             </h1>
             <p className="text-slate-300 text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed">
-              Descubre exoplanetas con inteligencia artificial
+              Collaborative Exoplanet Discovery Platform
             </p>
             <p className="text-slate-400 text-base max-w-xl mx-auto">
-              Analiza datos de Kepler y TESS, visualiza patrones ocultos y
-              clasifica candidatos con precisión científica
+              Join researchers worldwide in analyzing Kepler and TESS data. Sign in to start discovering new worlds today.
             </p>
           </header>
 
           {/* CTA Button */}
-          <div className="flex items-center justify-center pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <button
-              onClick={handleStart}
+              onClick={handleGetStarted}
               className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl font-semibold text-lg shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-2"
             >
-              Comenzar análisis
+              <LogIn className="w-5 h-5" />
+              Get Started - Sign In
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
+          </div>
+
+          {/* Demo Access Info */}
+          <div className="text-slate-400 text-sm max-w-md mx-auto">
+            <p>Access requires authentication. Use your research credentials to continue.</p>
           </div>
         </div>
 
         {/* Stats */}
-        <div
-          className={`grid md:grid-cols-3 gap-6 mb-20 transition-all duration-1000 delay-200 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
+        <div className={`grid md:grid-cols-3 gap-6 mb-20 transition-all duration-1000 delay-200 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           {stats.map((stat, i) => {
             const Icon = stat.icon;
             return (
@@ -168,13 +158,11 @@ export default function Landing() {
         </div>
 
         {/* Features */}
-        <div
-          className={`transition-all duration-1000 delay-400 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
+        <div className={`transition-all duration-1000 delay-400 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           <h2 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-            Características principales
+            Platform Features
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {features.map((feature, i) => {
@@ -203,21 +191,52 @@ export default function Landing() {
           </div>
         </div>
 
+        {/* Research Workflow */}
+        <div className={`mt-16 transition-all duration-1000 delay-500 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
+          <h2 className="text-2xl font-bold text-center mb-8 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            How It Works
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4 text-center">
+            <div className="space-y-2 p-4 rounded-lg bg-white/5 border border-white/10">
+              <div className="w-8 h-8 mx-auto bg-cyan-500/20 rounded-full flex items-center justify-center">
+                <LogIn className="w-4 h-4 text-cyan-400" />
+              </div>
+              <h4 className="font-semibold text-cyan-200">Sign In</h4>
+              <p className="text-slate-400 text-xs">Access with research credentials</p>
+            </div>
+            <div className="space-y-2 p-4 rounded-lg bg-white/5 border border-white/10">
+              <div className="w-8 h-8 mx-auto bg-blue-500/20 rounded-full flex items-center justify-center">
+                <Database className="w-4 h-4 text-blue-400" />
+              </div>
+              <h4 className="font-semibold text-blue-200">Upload Data</h4>
+              <p className="text-slate-400 text-xs">CSV files from Kepler/TESS missions</p>
+            </div>
+            <div className="space-y-2 p-4 rounded-lg bg-white/5 border border-white/10">
+              <div className="w-8 h-8 mx-auto bg-purple-500/20 rounded-full flex items-center justify-center">
+                <BarChart3 className="w-4 h-4 text-purple-400" />
+              </div>
+              <h4 className="font-semibold text-purple-200">Analyze & Visualize</h4>
+              <p className="text-slate-400 text-xs">Explore results with AI-powered tools</p>
+            </div>
+          </div>
+        </div>
+
         {/* Footer CTA */}
-        <div
-          className={`mt-20 text-center transition-all duration-1000 delay-600 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
+        <div className={`mt-20 text-center transition-all duration-1000 delay-600 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           <div className="inline-block p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm">
             <p className="text-slate-300 mb-4 text-lg">
-              ¿Listo para explorar el universo?
+              Ready to discover new worlds?
             </p>
             <button
-              onClick={handleStart}
+              onClick={handleGetStarted}
               className="group px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-2 mx-auto"
             >
-              Comenzar ahora
+              <LogIn className="w-4 h-4" />
+              Sign In to Start
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>

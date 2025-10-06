@@ -10,12 +10,12 @@ export default function ResultsTable({ rows }: Props) {
 
   const badge = (label: ExoplanetRow["classification"]) => {
     const base = "px-2 py-1 rounded-full text-xs font-semibold";
-    if (label === "Confirmado")
-      return <span className={`${base} bg-emerald-500/15 text-emerald-300 border border-emerald-400/30`}>Confirmado</span>;
-    if (label === "Candidato")
-      return <span className={`${base} bg-cyan-500/15 text-cyan-300 border border-cyan-400/30`}>Candidato</span>;
-    if (label === "Falso positivo")
-      return <span className={`${base} bg-rose-500/15 text-rose-300 border border-rose-400/30`}>Falso positivo</span>;
+    if (label === "Confirmed")
+      return <span className={`${base} bg-emerald-500/15 text-emerald-300 border border-emerald-400/30`}>Confirmed</span>;
+    if (label === "Candidate")
+      return <span className={`${base} bg-cyan-500/15 text-cyan-300 border border-cyan-400/30`}>Candidate</span>;
+    if (label === "False positive")
+      return <span className={`${base} bg-rose-500/15 text-rose-300 border border-rose-400/30`}>False positive</span>;
     return <span className={`${base} bg-slate-500/10 text-slate-300 border border-slate-400/20`}>{label}</span>;
   };
 
@@ -27,15 +27,15 @@ export default function ResultsTable({ rows }: Props) {
 
   return (
     <div className="panel p-4 md:p-6 overflow-x-auto">
-      <h3 className="font-semibold mb-3">Tabla de resultados (primeros 50)</h3>
+      <h3 className="font-semibold mb-3">Results table (first 50)</h3>
       <table className="min-w-full text-sm">
         <thead className="text-slate-300">
           <tr>
             <th className="text-left py-2 pr-4">ID</th>
-            <th className="text-left py-2 pr-4">Período (d)</th>
-            <th className="text-left py-2 pr-4">Radio (R⊕)</th>
-            <th className="text-left py-2 pr-4">Clasificación</th>
-            <th className="text-left py-2 pr-4">Confianza</th>
+            <th className="text-left py-2 pr-4">Period (d)</th>
+            <th className="text-left py-2 pr-4">Radius (R⊕)</th>
+            <th className="text-left py-2 pr-4">Classification</th>
+            <th className="text-left py-2 pr-4">Confidence</th>
             <th />
           </tr>
         </thead>
@@ -52,13 +52,13 @@ export default function ResultsTable({ rows }: Props) {
                   className="px-3 py-1.5 rounded-lg border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/10"
                   onClick={() => nav(`/planet/${encodeURIComponent(r.id.trim())}`)}
                 >
-                  Ver detalles
+                  View details
                 </button>
               </td>
             </tr>
           ))}
           {!list.length && (
-            <tr><td colSpan={6} className="py-6 text-center text-slate-400">Sin datos.</td></tr>
+            <tr><td colSpan={6} className="py-6 text-center text-slate-400">No data.</td></tr>
           )}
         </tbody>
       </table>

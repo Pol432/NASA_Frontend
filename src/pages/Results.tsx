@@ -11,7 +11,7 @@ import {
   BarChart3, Activity, ChevronDown
 } from "lucide-react";
 
-// --- Tipos y mock de datos (puedes reemplazar por tu store) ---
+// --- Types and mock data (you can replace with your store) ---
 interface ExoplanetRow {
   id: string;
   classification: string;
@@ -31,7 +31,7 @@ const mockRows: ExoplanetRow[] = Array.from({ length: 100 }, (_, i) => {
   return {
     id: `KOI-${1000 + i}`,
     classification:
-      score < 0.33 ? "Falso positivo" : score > 0.66 ? "Confirmado" : "Candidato",
+      score < 0.33 ? "False positive" : score > 0.66 ? "Confirmed" : "Candidate",
     radius: Math.random() * 15 + 0.5,
     period: Math.random() * 500 + 0.5,
     koi_score: score,
@@ -49,7 +49,7 @@ function isFiniteNumber(val: any): val is number {
 const fmtNumber = (n?: number, d: number = 2) =>
   isFiniteNumber(n) ? n.toFixed(d) : "—";
 
-// --- Tabla de Planet Details ---
+// --- Planet Details Table ---
 function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
   const nav = useNavigate();
   const list = rows.slice(0, 50);
@@ -60,22 +60,22 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
 
   const badge = (label: ExoplanetRow["classification"]) => {
     const base = "px-2 py-1 rounded-full text-xs font-semibold border";
-    if (label === "Confirmado")
+    if (label === "Confirmed")
       return (
         <span className={`${base} bg-emerald-500/15 text-emerald-300 border-emerald-400/30`}>
-          Confirmado
+          Confirmed
         </span>
       );
-    if (label === "Candidato")
+    if (label === "Candidate")
       return (
         <span className={`${base} bg-cyan-500/15 text-cyan-300 border-cyan-400/30`}>
-          Candidato
+          Candidate
         </span>
       );
-    if (label === "Falso positivo")
+    if (label === "False positive")
       return (
         <span className={`${base} bg-rose-500/15 text-rose-300 border-rose-400/30`}>
-          Falso positivo
+          False positive
         </span>
       );
     return (
@@ -93,13 +93,13 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
             <Database className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h3 className="font-semibold text-cyan-200">Tabla de resultados (primeros 50)</h3>
-            <p className="text-slate-400 text-sm">Vista detallada por objeto</p>
+            <h3 className="font-semibold text-cyan-200">Results table (first 50)</h3>
+            <p className="text-slate-400 text-sm">Detailed view by object</p>
           </div>
         </div>
         <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 text-slate-300 transition-all text-sm">
           <Filter className="w-4 h-4" />
-          Filtrar
+          Filter
           <ChevronDown className="w-4 h-4" />
         </button>
       </div>
@@ -109,10 +109,10 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
           <thead className="text-slate-300">
             <tr className="border-b border-white/10">
               <th className="text-left py-2 pr-4">ID</th>
-              <th className="text-left py-2 pr-4">Período (d)</th>
-              <th className="text-left py-2 pr-4">Radio (R⊕)</th>
-              <th className="text-left py-2 pr-4">Clasificación</th>
-              <th className="text-left py-2 pr-4">Confianza</th>
+              <th className="text-left py-2 pr-4">Period (d)</th>
+              <th className="text-left py-2 pr-4">Radius (R⊕)</th>
+              <th className="text-left py-2 pr-4">Classification</th>
+              <th className="text-left py-2 pr-4">Confidence</th>
               <th />
             </tr>
           </thead>
@@ -135,7 +135,7 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
                       nav(`/planet/${encodeURIComponent(r.id.trim())}`)
                     }
                   >
-                    Ver detalles
+                    View details
                   </button>
                 </td>
               </tr>
@@ -143,7 +143,7 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
             {!list.length && (
               <tr>
                 <td colSpan={6} className="py-6 text-center text-slate-400">
-                  Sin datos.
+                  No data.
                 </td>
               </tr>
             )}
@@ -154,9 +154,9 @@ function ResultsTable({ rows }: { rows: ExoplanetRow[] }) {
   );
 }
 
-// --- Página de Resultados ---
+// --- Results Page ---
 export default function Results() {
-  // Sustituye mockRows por: const rows = useAppStore(s => s.data);
+  // Replace mockRows with: const rows = useAppStore(s => s.data);
   const rows = mockRows;
   const nav = useNavigate();
 
@@ -164,9 +164,9 @@ export default function Results() {
 
   const stats = useMemo(() => {
     const total = rows.length;
-    const c = rows.filter((r) => r.classification === "Candidato").length;
-    const fp = rows.filter((r) => r.classification === "Falso positivo").length;
-    const ok = rows.filter((r) => r.classification === "Confirmado").length;
+    const c = rows.filter((r) => r.classification === "Candidate").length;
+    const fp = rows.filter((r) => r.classification === "False positive").length;
+    const ok = rows.filter((r) => r.classification === "Confirmed").length;
     const avgConfidence =
       rows.reduce((sum, r) => sum + (r.confidence ?? r.koi_score ?? 0), 0) /
       (total || 1);
@@ -174,19 +174,19 @@ export default function Results() {
   }, [rows]);
 
   const pieData = [
-    { name: "Candidatos", value: stats.c, color: "#06b6d4" },
-    { name: "Falsos Positivos", value: stats.fp, color: "#ef4444" },
-    { name: "Confirmados", value: stats.ok, color: "#10b981" },
+    { name: "Candidates", value: stats.c, color: "#06b6d4" },
+    { name: "False Positives", value: stats.fp, color: "#ef4444" },
+    { name: "Confirmed", value: stats.ok, color: "#10b981" },
   ];
 
   const bins = useMemo(() => {
     const b = [
-      { r: "0-2", n: 0, label: "Sub-Tierra" },
-      { r: "2-4", n: 0, label: "Super-Tierra" },
-      { r: "4-6", n: 0, label: "Mini-Neptuno" },
-      { r: "6-8", n: 0, label: "Neptuno" },
-      { r: "8-10", n: 0, label: "Sub-Júpiter" },
-      { r: "10+", n: 0, label: "Júpiter+" },
+      { r: "0-2", n: 0, label: "Sub-Earth" },
+      { r: "2-4", n: 0, label: "Super-Earth" },
+      { r: "4-6", n: 0, label: "Mini-Neptune" },
+      { r: "6-8", n: 0, label: "Neptune" },
+      { r: "8-10", n: 0, label: "Sub-Jupiter" },
+      { r: "10+", n: 0, label: "Jupiter+" },
     ];
     for (const x of rows) {
       const rv = x.radius ?? x.koi_prad;
@@ -212,7 +212,7 @@ export default function Results() {
   const handleExport = () => {
     setIsExporting(true);
     setTimeout(() => {
-      console.log("Exportando datos...");
+      console.log("Exporting data...");
       setIsExporting(false);
     }, 1000);
   };
@@ -228,13 +228,13 @@ export default function Results() {
           <div className="w-20 h-20 mx-auto rounded-full bg-slate-800/50 flex items-center justify-center border border-slate-700">
             <Database className="w-10 h-10 text-slate-400" />
           </div>
-          <h1 className="text-3xl font-bold">No hay datos cargados</h1>
-          <p className="text-slate-400">Carga un archivo CSV para comenzar el análisis</p>
+          <h1 className="text-3xl font-bold">No data loaded</h1>
+          <p className="text-slate-400">Load a CSV file to start the analysis</p>
           <button
             onClick={handleBack}
             className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl font-semibold hover:scale-105 transition-transform"
           >
-            Ir a Carga
+            Go to Upload
           </button>
         </div>
       </div>
@@ -244,7 +244,7 @@ export default function Results() {
   const kpiCards = [
     {
       icon: Database,
-      label: "Total objetos",
+      label: "Total objects",
       value: stats.total,
       color: "from-blue-500 to-cyan-500",
       bgColor: "bg-blue-500/10",
@@ -252,7 +252,7 @@ export default function Results() {
     },
     {
       icon: AlertCircle,
-      label: "Candidatos",
+      label: "Candidates",
       value: stats.c,
       color: "from-cyan-500 to-teal-500",
       bgColor: "bg-cyan-500/10",
@@ -260,7 +260,7 @@ export default function Results() {
     },
     {
       icon: CheckCircle,
-      label: "Confirmados",
+      label: "Confirmed",
       value: stats.ok,
       color: "from-emerald-500 to-green-500",
       bgColor: "bg-emerald-500/10",
@@ -268,7 +268,7 @@ export default function Results() {
     },
     {
       icon: XCircle,
-      label: "Falsos positivos",
+      label: "False positives",
       value: stats.fp,
       color: "from-rose-500 to-red-500",
       bgColor: "bg-rose-500/10",
@@ -287,13 +287,13 @@ export default function Results() {
               className="text-cyan-300 hover:text-cyan-200 transition-colors flex items-center gap-2 group mb-4"
             >
               <span className="group-hover:-translate-x-1 transition-transform">←</span>
-              Volver a carga
+              Back to upload
             </button>
             <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-              Resultados del Análisis
+              Analysis Results
             </h1>
             <p className="text-slate-400">
-              Análisis completo de {stats.total} objetos detectados
+              Complete analysis of {stats.total} detected objects
             </p>
           </div>
 
@@ -304,7 +304,7 @@ export default function Results() {
               className="flex items-center gap-2 px-4 py-2 rounded-xl border border-emerald-400/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 transition-all disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
-              {isExporting ? "Exportando..." : "Exportar"}
+              {isExporting ? "Exporting..." : "Export"}
             </button>
           </div>
         </div>
@@ -341,8 +341,8 @@ export default function Results() {
               <Activity className="w-5 h-5 text-purple-400" />
             </div>
             <div>
-              <h3 className="font-semibold text-purple-200">Confianza Promedio del Modelo</h3>
-              <p className="text-slate-400 text-sm">Precisión general de las clasificaciones</p>
+              <h3 className="font-semibold text-purple-200">Model Average Confidence</h3>
+              <p className="text-slate-400 text-sm">Overall accuracy of classifications</p>
             </div>
           </div>
           <div className="flex items-end gap-2">
@@ -367,8 +367,8 @@ export default function Results() {
                 <BarChart3 className="w-5 h-5 text-cyan-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-cyan-200">Distribución de Clasificaciones</h3>
-                <p className="text-slate-400 text-sm">Proporción de cada categoría</p>
+                <h3 className="font-semibold text-cyan-200">Classification Distribution</h3>
+                <p className="text-slate-400 text-sm">Proportion of each category</p>
               </div>
             </div>
             <div className="h-64">
@@ -402,15 +402,15 @@ export default function Results() {
             </div>
           </div>
 
-          {/* Barras */}
+          {/* Bars */}
           <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 hover:border-blue-400/30 transition-all">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 bg-opacity-20 flex items-center justify-center">
                 <Globe className="w-5 h-5 text-blue-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-blue-200">Distribución de Radios</h3>
-                <p className="text-slate-400 text-sm">Clasificación por tamaño (R⊕)</p>
+                <h3 className="font-semibold text-blue-200">Radius Distribution</h3>
+                <p className="text-slate-400 text-sm">Classification by size (R⊕)</p>
               </div>
             </div>
             <div className="h-64">
@@ -433,7 +433,7 @@ export default function Results() {
                           <div className="bg-slate-900/95 border border-slate-700 rounded-xl p-3">
                             <p className="font-semibold text-blue-300">{data.label}</p>
                             <p className="text-slate-300">{data.r} R⊕</p>
-                            <p className="text-white font-bold">{data.n} objetos</p>
+                            <p className="text-white font-bold">{data.n} objects</p>
                           </div>
                         );
                       }
@@ -447,28 +447,28 @@ export default function Results() {
           </div>
         </div>
 
-        {/* Dispersión */}
+        {/* Scatter */}
         <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 hover:border-purple-400/30 transition-all">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 bg-opacity-20 flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-purple-400" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-purple-200">Radio vs Período Orbital</h3>
-              <p className="text-slate-400 text-sm">Correlación entre tamaño y órbita</p>
+              <h3 className="font-semibold text-purple-200">Radius vs Orbital Period</h3>
+              <p className="text-slate-400 text-sm">Correlation between size and orbit</p>
             </div>
             <div className="flex gap-4 text-xs">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-emerald-500" />
-                <span className="text-slate-300">Confirmados</span>
+                <span className="text-slate-300">Confirmed</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-cyan-500" />
-                <span className="text-slate-300">Candidatos</span>
+                <span className="text-slate-300">Candidates</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-rose-500" />
-                <span className="text-slate-300">Falsos Pos.</span>
+                <span className="text-slate-300">False Pos.</span>
               </div>
             </div>
           </div>
@@ -478,17 +478,17 @@ export default function Results() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis
                   dataKey="radius"
-                  name="Radio"
+                  name="Radius"
                   stroke="#cbd5e1"
                   tick={{ fill: "#cbd5e1" }}
-                  label={{ value: "Radio (R⊕)", position: "insideBottom", offset: -5, fill: "#94a3b8" }}
+                  label={{ value: "Radius (R⊕)", position: "insideBottom", offset: -5, fill: "#94a3b8" }}
                 />
                 <YAxis
                   dataKey="period"
-                  name="Período"
+                  name="Period"
                   stroke="#cbd5e1"
                   tick={{ fill: "#cbd5e1" }}
-                  label={{ value: "Período (días)", angle: -90, position: "insideLeft", fill: "#94a3b8" }}
+                  label={{ value: "Period (days)", angle: -90, position: "insideLeft", fill: "#94a3b8" }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -503,8 +503,8 @@ export default function Results() {
                       return (
                         <div className="bg-slate-900/95 border border-slate-700 rounded-xl p-3">
                           <p className="font-semibold text-purple-300">{data.classification}</p>
-                          <p className="text-slate-300">Radio: {data.radius?.toFixed(2)} R⊕</p>
-                          <p className="text-slate-300">Período: {data.period?.toFixed(2)} días</p>
+                          <p className="text-slate-300">Radius: {data.radius?.toFixed(2)} R⊕</p>
+                          <p className="text-slate-300">Period: {data.period?.toFixed(2)} days</p>
                         </div>
                       );
                     }
@@ -512,17 +512,17 @@ export default function Results() {
                   }}
                 />
                 <Scatter
-                  data={scatter.filter((s) => s.classification === "Confirmado")}
+                  data={scatter.filter((s) => s.classification === "Confirmed")}
                   fill="#10b981"
                   fillOpacity={0.7}
                 />
                 <Scatter
-                  data={scatter.filter((s) => s.classification === "Candidato")}
+                  data={scatter.filter((s) => s.classification === "Candidate")}
                   fill="#06b6d4"
                   fillOpacity={0.7}
                 />
                 <Scatter
-                  data={scatter.filter((s) => s.classification === "Falso positivo")}
+                  data={scatter.filter((s) => s.classification === "False positive")}
                   fill="#ef4444"
                   fillOpacity={0.5}
                 />
@@ -531,7 +531,7 @@ export default function Results() {
           </div>
         </div>
 
-        {/* Tabla de Planet Details */}
+        {/* Planet Details Table */}
         <ResultsTable rows={rows} />
       </div>
     </div>

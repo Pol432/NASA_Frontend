@@ -1,30 +1,43 @@
-import Papa from 'papaparse';
+import * as Papa from 'papaparse';
 import type { ParseResult } from 'papaparse';
 import type { ExoplanetRow, Label } from './types';
 import { isFiniteNumber, toNumberLocale } from './format';
 
+/**
+ * Infer the classification label based on flags and score
+ * @param row The current row data from CSV
+ * @param score Optional score value for inference
+ */
 function inferLabel(row: Record<string, unknown>, score?: number): Label {
-  const fp = ['koi_fpflag_ss','koi_fpflag_co','koi_fpflag_nt','koi_fpflag_ec'].some(k => {
+  // Check for false positive flags
+  const fp = ['koi_fpflag_ss', 'koi_fpflag_co', 'koi_fpflag_nt', 'koi_fpflag_ec'].some(k => {
     const v = row[k];
     const s = String(v ?? '').toLowerCase();
     return v === 1 || s === '1' || s === 'true' || s === 'yes';
   });
+
   if (fp) return 'Falso positivo';
 
+  // Use score to determine classification
   if (isFiniteNumber(score)) {
     if (score > 1) score = score / 100;
     if (score >= 0.8) return 'Confirmado';
     if (score >= 0.5) return 'Candidato';
   }
 
+  // Fallback classification based on disposition
   const disp = String(row.koi_disposition ?? row.disposition ?? '').toLowerCase();
   if (disp.includes('confirm')) return 'Confirmado';
   if (disp.includes('candidate')) return 'Candidato';
   if (disp.includes('false')) return 'Falso positivo';
 
-  return 'Candidato';
+  return 'Candidato'; // Default to 'Candidato' if no condition met
 }
 
+/**
+ * Parse a CSV file and return a list of ExoplanetRow objects
+ * @param file The CSV file to parse
+ */
 export async function parseCSV(file: File): Promise<ExoplanetRow[]> {
   return new Promise((resolve, reject) => {
     Papa.parse<Record<string, unknown>>(file, {
@@ -32,34 +45,43 @@ export async function parseCSV(file: File): Promise<ExoplanetRow[]> {
       skipEmptyLines: 'greedy',
       worker: true,
       dynamicTyping: false,
-      delimitersToGuess: [',',';','\t','|'],
+      delimitersToGuess: [',', ';', '\t', '|'],
       transformHeader: h => h.trim(),
-      // 👇 firma correcta: Error
-      error(err: Error) { reject(err); },
+      error(err: Error) { 
+        reject(err);
+      },
       complete(results: ParseResult<Record<string, unknown>>) {
+        // Map CSV rows to ExoplanetRow format
         const out: ExoplanetRow[] = results.data.map((row, i) => {
           const id = (
             (row.kepoi_name as string) ||
             (row.kepler_name as string) ||
             (row.koi_name as string) ||
             (row.id as string) ||
-            `OBJ-${i+1}`
+            `OBJ-${i + 1}`
           ).toString().trim();
 
+          // Safely parse numerical values
           const period = toNumberLocale(row.koi_period ?? row.period);
           const radius = toNumberLocale(row.koi_prad ?? row.radius);
-          const snr    = toNumberLocale(row.koi_model_snr ?? row.snr);
+          const snr = toNumberLocale(row.koi_model_snr ?? row.snr);
           const kepmag = toNumberLocale(row.koi_kepmag ?? row.kmag);
-          let score    = toNumberLocale(row.koi_score ?? row.score);
-          if (isFiniteNumber(score) && score > 1) score = score / 100;
-          const teq    = toNumberLocale(row.koi_teq ?? row.teq);
-          const ra     = toNumberLocale(row.ra);
+          let score = toNumberLocale(row.koi_score ?? row.score);
 
+          // Normalize score if necessary
+          if (isFiniteNumber(score) && score > 1) score = score / 100;
+
+          const teq = toNumberLocale(row.koi_teq ?? row.teq);
+          const ra = toNumberLocale(row.ra);
+
+          // Infer classification
           const classification = inferLabel(row, score);
 
+          // Return formatted row
           return { id, period, radius, snr, kepmag, score, teq, ra, classification };
         });
 
+        // Filter out any rows without valid 'id'
         resolve(out.filter(r => r.id));
       },
     });
