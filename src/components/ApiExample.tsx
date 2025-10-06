@@ -6,8 +6,8 @@ import {
 	useAnalysis,
 	useFeedback
 } from '../lib/api-hooks';
-import { candidatesToRows, validateCsvFile } from '../lib/api-utils';
-import type { FinalVerdict, SubmitFeedbackRequest } from '../lib/api-types';
+import { validateCsvFile } from '../lib/api-utils';
+import type { FinalVerdict, SubmitFeedbackRequest, CandidateFilters } from '../lib/api-types';
 
 // Example: Login Form Component
 export function LoginForm() {
@@ -143,11 +143,11 @@ export function CsvUploadComponent() {
 
 // Example: Candidates List Component
 export function CandidatesList() {
-	const [filters, setFilters] = useState({
+	const [filters, setFilters] = useState<CandidateFilters>({
 		skip: 0,
 		limit: 20,
-		status_filter: undefined as string | undefined,
-		verdict_filter: undefined as string | undefined,
+		status_filter: undefined,
+		verdict_filter: undefined,
 	});
 
 	const { data, loading, error, refetch } = useCandidates(filters);
@@ -175,7 +175,7 @@ export function CandidatesList() {
 	}
 
 	// Convert to legacy format for existing components
-	const legacyRows = candidatesToRows(data.items);
+	// const legacyRows = candidatesToRows(data.items);
 
 	return (
 		<div className="space-y-4">
@@ -184,7 +184,7 @@ export function CandidatesList() {
 					value={filters.status_filter || ''}
 					onChange={(e) => setFilters(prev => ({
 						...prev,
-						status_filter: e.target.value || undefined
+						status_filter: (e.target.value || undefined) as any
 					}))}
 					className="rounded-md border-gray-300"
 				>
@@ -199,7 +199,7 @@ export function CandidatesList() {
 					value={filters.verdict_filter || ''}
 					onChange={(e) => setFilters(prev => ({
 						...prev,
-						verdict_filter: e.target.value || undefined
+						verdict_filter: (e.target.value || undefined) as any
 					}))}
 					className="rounded-md border-gray-300"
 				>
@@ -251,9 +251,9 @@ export function CandidatesList() {
 					<button
 						onClick={() => setFilters(prev => ({
 							...prev,
-							skip: Math.max(0, prev.skip - prev.limit)
+							skip: Math.max(0, (prev.skip || 0) - (prev.limit || 20))
 						}))}
-						disabled={filters.skip === 0}
+						disabled={(filters.skip || 0) === 0}
 						className="px-3 py-1 border rounded disabled:opacity-50"
 					>
 						Previous
@@ -262,9 +262,9 @@ export function CandidatesList() {
 					<button
 						onClick={() => setFilters(prev => ({
 							...prev,
-							skip: prev.skip + prev.limit
+							skip: (prev.skip || 0) + (prev.limit || 20)
 						}))}
-						disabled={filters.skip + filters.limit >= data.total}
+						disabled={(filters.skip || 0) + (filters.limit || 20) >= data.total}
 						className="px-3 py-1 border rounded disabled:opacity-50"
 					>
 						Next

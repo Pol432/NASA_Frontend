@@ -126,7 +126,7 @@ class ApiClient {
 			});
 
 			if (!response.ok) {
-				let errorData;
+				let errorData: any;
 				try {
 					errorData = await response.json();
 					this.logError('Response not OK', {
@@ -240,7 +240,7 @@ class ApiClient {
 	}
 
 	async login(data: LoginRequest): Promise<AuthResponse> {
-		this.log('Logging in user', { email: data.email });
+		this.log('Logging in user', { username: data.username });
 		const response = await this.request<AuthResponse>('/auth/login', {
 			method: 'POST',
 			body: JSON.stringify(data),
@@ -302,7 +302,7 @@ class ApiClient {
 	// Data Upload Methods
 	async uploadCsv(file: File): Promise<{ message: string; candidates_created: number }> {
 		this.log('Uploading CSV', { filename: file.name, size: file.size });
-		
+
 		const formData = new FormData();
 		formData.append('file', file);
 

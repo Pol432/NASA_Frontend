@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { apiClient } from "../lib/api-client";
 import { ArrowLeft, LogIn, Play } from "lucide-react";
 
@@ -14,12 +14,12 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    
+
     try {
       console.log("Attempting login with:", { username, password }); // Debug
       const response = await apiClient.login({ username, password });
       console.log("Login response:", response); // Debug
-      
+
       localStorage.setItem("auth_token", response.access_token);
       nav("/upload");
     } catch (error) {
@@ -60,7 +60,7 @@ export default function Login() {
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </button>
-          
+
           <div className="text-center">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center">
               <LogIn className="w-8 h-8 text-cyan-400" />
@@ -92,7 +92,7 @@ export default function Login() {
                 disabled={loading}
               />
             </div>
-            
+
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-slate-300 mb-2">
                 Password
@@ -108,18 +108,18 @@ export default function Login() {
                 disabled={loading}
               />
             </div>
-            
+
             {error && (
               <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
                 <p className="text-red-400 text-sm">{error}</p>
                 <p className="text-amber-400 text-xs mt-1">
-                  Check that your backend is running on http://localhost:8000
+                  Check that the backend is accessible at https://a-world-away-875254493396.us-central1.run.app
                 </p>
               </div>
             )}
-            
-            <button 
-              type="submit" 
+
+            <button
+              type="submit"
               className="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               disabled={loading}
             >
@@ -156,7 +156,7 @@ export default function Login() {
               <p>Username: <code className="bg-slate-800 px-1 rounded">demo</code></p>
               <p>Password: <code className="bg-slate-800 px-1 rounded">demo123</code></p>
               <p className="text-amber-400 text-xs mt-2">
-                ⚠️ Make sure backend is running on localhost:8000
+                ⚠️ Backend is hosted at https://a-world-away-875254493396.us-central1.run.app
               </p>
             </div>
           </div>

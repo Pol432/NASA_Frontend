@@ -1,9 +1,8 @@
-import React from 'react';
 import { CsvUpload } from './CsvUpload';
 import { useAppStore } from '../store/useAppStore';
 
 export function CsvUploadExample() {
-	const { setLoading, setError } = useAppStore();
+	const { setError } = useAppStore();
 
 	const handleUploadSuccess = (candidatesCreated: number) => {
 		console.log(`Successfully uploaded ${candidatesCreated} candidates`);

@@ -2,10 +2,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { apiClient } from './api-client';
 import type {
 	User,
-	ExoplanetCandidate,
-	AnalysisResult,
-	ResearcherFeedback,
-	PaginatedResponse,
 	LoginRequest,
 	RegisterRequest,
 	SubmitFeedbackRequest,

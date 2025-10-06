@@ -25,7 +25,7 @@ type State = {
   updateCandidatesFromApi: (candidates: ExoplanetCandidate[]) => void;
 };
 
-export const useAppStore = create<State>((set, get) => ({
+export const useAppStore = create<State>((set) => ({
   // Legacy state
   data: [],
   setData: (rows) => set({ data: rows }),

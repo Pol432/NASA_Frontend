@@ -1,7 +1,7 @@
 import * as Papa from 'papaparse';
 import type { ParseResult } from 'papaparse';
 import type { ExoplanetRow, Label } from './types';
-import { isFiniteNumber, toNumberLocale } from './format';
+import { isFiniteNumber, parseNumber } from './format';
 
 /**
  * Infer the classification label based on flags and score
@@ -47,12 +47,12 @@ export async function parseCSV(file: File): Promise<ExoplanetRow[]> {
       dynamicTyping: false,
       delimitersToGuess: [',', ';', '\t', '|'],
       transformHeader: h => h.trim(),
-      error(err: Error) { 
+      error(err: Error) {
         reject(err);
       },
       complete(results: ParseResult<Record<string, unknown>>) {
         // Map CSV rows to ExoplanetRow format
-        const out: ExoplanetRow[] = results.data.map((row, i) => {
+        const out = results.data.map((row, i) => {
           const id = (
             (row.kepoi_name as string) ||
             (row.kepler_name as string) ||
@@ -62,23 +62,36 @@ export async function parseCSV(file: File): Promise<ExoplanetRow[]> {
           ).toString().trim();
 
           // Safely parse numerical values
-          const period = toNumberLocale(row.koi_period ?? row.period);
-          const radius = toNumberLocale(row.koi_prad ?? row.radius);
-          const snr = toNumberLocale(row.koi_model_snr ?? row.snr);
-          const kepmag = toNumberLocale(row.koi_kepmag ?? row.kmag);
-          let score = toNumberLocale(row.koi_score ?? row.score);
+          const period = parseNumber(row.koi_period ?? row.period);
+          const radius = parseNumber(row.koi_prad ?? row.radius);
+          const snr = parseNumber(row.koi_model_snr ?? row.snr);
+          const kepmag = parseNumber(row.koi_kepmag ?? row.kmag);
+          let score = parseNumber(row.koi_score ?? row.score);
 
           // Normalize score if necessary
-          if (isFiniteNumber(score) && score > 1) score = score / 100;
+          if (isFiniteNumber(score) && score > 1) {
+            score = score / 100;
+          }
 
-          const teq = toNumberLocale(row.koi_teq ?? row.teq);
-          const ra = toNumberLocale(row.ra);
+          const teq = parseNumber(row.koi_teq ?? row.teq);
 
           // Infer classification
           const classification = inferLabel(row, score);
 
           // Return formatted row
-          return { id, period, radius, snr, kepmag, score, teq, ra, classification };
+          return {
+            id,
+            period,
+            radius,
+            score,
+            classification,
+            koi_period: period,
+            koi_prad: radius,
+            koi_model_snr: snr,
+            koi_kepmag: kepmag,
+            koi_teq: teq,
+            koi_score: score
+          };
         });
 
         // Filter out any rows without valid 'id'

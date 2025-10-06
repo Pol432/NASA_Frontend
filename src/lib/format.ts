@@ -9,3 +9,9 @@ export function isFiniteNumber(v: unknown): v is number {
 export const toNumberLocale = (value: number): string => {
   return value.toLocaleString();
 };
+
+export function parseNumber(value: unknown): number | undefined {
+  if (value === null || value === undefined || value === '') return undefined;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : undefined;
+}

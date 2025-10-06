@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
-  Globe, Calendar, Ruler, Activity, Star,
-  TrendingUp, Thermometer, ArrowLeft, Download,
+  Globe, Ruler, Activity, Star,
+  TrendingUp, ArrowLeft, Download,
   CheckCircle, AlertCircle, XCircle, Info,
-  Telescope, Orbit
+  Orbit
 } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
 
@@ -59,7 +59,7 @@ export default function PlanetDetail() {
 
   const handleExport = () => {
     if (!row) return;
-    
+
     // Exportar datos del planeta como JSON
     const dataStr = JSON.stringify(row, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
@@ -69,7 +69,7 @@ export default function PlanetDetail() {
     link.download = `${row.id}-data.json`;
     link.click();
     URL.revokeObjectURL(url);
-    
+
     console.log("Exported planet data:", row);
   };
 
@@ -205,7 +205,7 @@ export default function PlanetDetail() {
               <p className="text-slate-400">Exoplanet Candidate Details</p>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-3">
             {getClassificationBadge(row.classification)}
             <button

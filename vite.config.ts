@@ -15,7 +15,7 @@ export default defineConfig({
     proxy: {
       // Todas las peticiones a /api se redirigen al backend
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'https://a-world-away-875254493396.us-central1.run.app',
         changeOrigin: true,
         secure: false,
         // Opcional: Log de requests
