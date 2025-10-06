@@ -10,6 +10,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const nav = useNavigate();
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -21,7 +22,7 @@ export default function Login() {
       console.log("Login response:", response); // Debug
 
       localStorage.setItem("auth_token", response.access_token);
-      nav("/upload");
+      nav("/dashboard"); // ← SOLO ESTA LÍNEA CAMBIÓ
     } catch (error) {
       console.error("Login error:", error); // Debug
       setError("Incorrect username or password. Please try again.");
